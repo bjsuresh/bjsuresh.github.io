@@ -1,35 +1,44 @@
-<section id="about">
+<section id="about" class="section section--alt" tabindex="-1" aria-labelledby="about-title">
   <div class="container">
-    <div class="section-title">
-      <h2>About Me</h2>
-      <p>Get to know more about my background and expertise</p>
-    </div>
-    <div class="about-content">
-      <div class="about-text">
-        <div class="experience-badge">
-          <div class="years">
-            <h1>5+</h1>
-            <h5>Years</h5>
-          </div>
-          <h3>of working experience as a Full Stack Developer</h3>
-        </div>
-        <p>I'm a passionate software developer looking for opportunities to build my career and achieve greater practical excellence in the software industry. With a hardworking nature and excellent communication skills, I explore requirements and deliver innovative solutions.</p>
-        <ul class="feature-list">
-          <li *ngFor="let feature of features">
-            <i class="fas fa-check-circle"></i>
-            <span>{{ feature.text }}</span>
-          </li>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">About me</p>
+        <h2 id="about-title" class="section-title">Turning complex requirements into reliable, user-friendly software</h2>
+        @for (paragraph of paragraphs; track $index) {
+          <p class="about-text">{{ paragraph }}</p>
+        }
+
+        <ul class="facts">
+          @for (fact of facts; track fact.label) {
+            <li>
+              <span class="fact-icon"><i class="fa-solid {{ fact.icon }}" aria-hidden="true"></i></span>
+              <span>
+                <span class="fact-label">{{ fact.label }}</span>
+                <span class="fact-value">{{ fact.value }}</span>
+              </span>
+            </li>
+          }
         </ul>
       </div>
-      <div>
-        <h3 class="quick-facts-heading">Quick Facts</h3>
-        <div class="quick-facts">
-          <div class="timeline-card" *ngFor="let fact of quickFacts">
-            <h5><i class="fas" [ngClass]="fact.icon"></i> {{ fact.title }}</h5>
-            <p>{{ fact.description }}</p>
-          </div>
+
+      <figure class="code-window reveal" aria-label="Profile summary written as a TypeScript object">
+        <div class="cw-bar" aria-hidden="true">
+          <span class="cw-dots"><i></i><i></i><i></i></span>
+          <span class="cw-file mono">suresh.ts</span>
         </div>
-      </div>
+        <pre class="cw-code"><code>@for (line of codeLines; track $index) {<span class="cw-line">@for (tok of line; track $index) {<span [class]="tok.kind">{{ tok.text }}</span>}</span>}</code></pre>
+      </figure>
     </div>
+
+    <h3 class="services-title reveal">What I do</h3>
+    <ul class="services">
+      @for (service of services; track service.title) {
+        <li class="service card reveal">
+          <span class="service-icon"><i class="fa-solid {{ service.icon }}" aria-hidden="true"></i></span>
+          <h4>{{ service.title }}</h4>
+          <p>{{ service.description }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </section>

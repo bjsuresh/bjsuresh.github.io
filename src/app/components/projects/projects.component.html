@@ -1,34 +1,51 @@
-<section id="projects">
+<section id="projects" class="section" tabindex="-1" aria-labelledby="projects-title">
   <div class="container">
-    <div class="section-title">
-      <h2>Featured Projects</h2>
-      <p>Showcasing my recent work and technical expertise</p>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card" *ngFor="let project of projects">
-        <div class="project-image">
-          <span class="project-number">{{ project.number }}</span>
-          <i class="fas" [ngClass]="project.icon"></i>
-        </div>
-        <div class="project-content">
-          <span class="project-category">{{ project.category }}</span>
-          <h4>{{ project.title }}</h4>
-          <p class="project-description">{{ project.description }}</p>
-          <div class="project-tags">
-            <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
-          </div>
-          <div class="project-footer">
-            <a [routerLink]="['/projects', project.id]" class="project-link">
-              View Details <i class="fas fa-arrow-right"></i>
-            </a>
-            <div class="project-stats">
-              <span class="project-stat">
-                <i class="fas" [ngClass]="project.statIcon"></i> {{ project.statLabel }}
-              </span>
-            </div>
-          </div>
-        </div>
+    <div class="projects-head">
+      <header class="section-head reveal">
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-title" class="section-title">Selected work</h2>
+        <p class="section-lead">Production apps I've designed and built — mobile, web and AI-powered tools used by operators and engineers every day.</p>
+      </header>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects by category">
+        @for (filter of filters(); track filter.label) {
+          <button
+            type="button"
+            class="filter"
+            [attr.aria-pressed]="active() === filter.label"
+            (click)="active.set(filter.label)">
+            {{ filter.label }} <span class="count">{{ filter.count }}</span>
+          </button>
+        }
       </div>
     </div>
+
+    <ul class="projects-grid">
+      @for (project of visible(); track project.id) {
+        <li>
+          <article class="project-card">
+            <div class="pc-media">
+              <img [src]="project.cover" alt="" width="960" height="600" loading="lazy" decoding="async" />
+              <span class="pc-num mono" aria-hidden="true">{{ project.number }}</span>
+            </div>
+            <div class="pc-body">
+              <p class="pc-cat"><i class="fa-solid {{ project.icon }}" aria-hidden="true"></i> {{ project.category }}</p>
+              <h3 class="pc-title">
+                <a [routerLink]="['/projects', project.id]">{{ project.title }}</a>
+              </h3>
+              <p class="pc-desc">{{ project.description }}</p>
+              <ul class="tag-list" aria-label="Technologies">
+                @for (tag of project.tags; track tag) {
+                  <li class="chip chip--sm">{{ tag }}</li>
+                }
+              </ul>
+              <span class="pc-link" aria-hidden="true">
+                View project <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
   </div>
 </section>

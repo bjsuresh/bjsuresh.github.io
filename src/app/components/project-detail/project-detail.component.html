@@ -1,74 +1,118 @@
-<section class="project-detail" *ngIf="project() as p; else notFound">
-  <div class="container">
-    <a routerLink="/" fragment="projects" class="back-link">
-      <i class="fas fa-arrow-left"></i> Back to Projects
-    </a>
-
-    <header class="detail-header">
-      <span class="project-category">{{ p.category }}</span>
-      <h1>{{ p.title }}</h1>
-      <p class="detail-description">{{ p.description }}</p>
-      <div class="project-tags">
-        <span class="tag" *ngFor="let tag of p.tags">{{ tag }}</span>
-      </div>
-    </header>
-
-    <h2 class="screenshots-title">
-      <i class="fas fa-images"></i> Screenshots
-    </h2>
-
-    <div class="screenshots-grid" *ngIf="p.screenshots.length; else empty">
-      <button
-        type="button"
-        class="screenshot"
-        *ngFor="let src of p.screenshots; let i = index"
-        (click)="openLightbox(i)">
-        <img [src]="src" [alt]="p.title + ' screenshot ' + (i + 1)" loading="lazy" />
-        <span class="screenshot-overlay">
-          <i class="fas fa-search-plus"></i>
-        </span>
-      </button>
-    </div>
-
-    <ng-template #empty>
-      <div class="screenshots-empty">
-        <i class="fas fa-image"></i>
-        <p>Screenshots coming soon.</p>
-      </div>
-    </ng-template>
-  </div>
-
-  <div class="lightbox" *ngIf="lightboxIndex() !== null" (click)="closeLightbox()">
-    <button class="lightbox-close" (click)="closeLightbox(); $event.stopPropagation()">
-      <i class="fas fa-times"></i>
-    </button>
-    <button class="lightbox-nav prev" (click)="prev(); $event.stopPropagation()">
-      <i class="fas fa-chevron-left"></i>
-    </button>
-    <img
-      class="lightbox-image"
-      [src]="p.screenshots[lightboxIndex()!]"
-      [alt]="p.title + ' screenshot'"
-      (click)="$event.stopPropagation()" />
-    <button class="lightbox-nav next" (click)="next(); $event.stopPropagation()">
-      <i class="fas fa-chevron-right"></i>
-    </button>
-    <div class="lightbox-counter">
-      {{ lightboxIndex()! + 1 }} / {{ p.screenshots.length }}
-    </div>
-  </div>
-</section>
-
-<ng-template #notFound>
-  <section class="project-detail">
+@if (project(); as p) {
+  <article class="detail">
     <div class="container">
       <a routerLink="/" fragment="projects" class="back-link">
-        <i class="fas fa-arrow-left"></i> Back to Projects
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects
       </a>
-      <div class="not-found">
-        <h1>Project Not Found</h1>
-        <p>The project you’re looking for doesn’t exist.</p>
+
+      <header class="detail-head">
+        <div class="detail-copy">
+          <p class="eyebrow">{{ p.category }}</p>
+          <h1>{{ p.title }}</h1>
+          <p class="detail-desc">{{ p.description }}</p>
+
+          <dl class="detail-meta">
+            <div>
+              <dt>Type</dt>
+              <dd><i class="fa-solid {{ p.icon }}" aria-hidden="true"></i> {{ p.category }}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd><i class="fa-solid {{ p.statIcon }}" aria-hidden="true"></i> {{ p.statLabel }}</dd>
+            </div>
+            <div>
+              <dt>Screens</dt>
+              <dd><i class="fa-solid fa-images" aria-hidden="true"></i> {{ p.screenshots.length }}</dd>
+            </div>
+          </dl>
+
+          <h2 class="sub-title">Tech stack</h2>
+          <ul class="tag-list">
+            @for (tag of p.tags; track tag) {
+              <li class="chip chip--accent">{{ tag }}</li>
+            }
+          </ul>
+        </div>
+
+        <button type="button" class="detail-cover" (click)="open(0)"
+                [attr.aria-label]="'Open screenshot 1 of ' + p.screenshots.length">
+          <img [src]="p.cover" alt="" width="960" height="600" fetchpriority="high" />
+          <span class="zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> View gallery</span>
+        </button>
+      </header>
+
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="gallery-title">
+          Screenshots <span class="mono count">{{ p.screenshots.length }}</span>
+        </h2>
+
+        @if (p.screenshots.length) {
+          <ul class="gallery">
+            @for (src of p.screenshots; track src; let i = $index) {
+              <li>
+                <button type="button" class="shot" (click)="open(i)"
+                        [attr.aria-label]="'Open screenshot ' + (i + 1) + ' of ' + p.screenshots.length">
+                  <img [src]="src" alt="" loading="lazy" decoding="async" />
+                  <span class="shot-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty"><i class="fa-regular fa-image" aria-hidden="true"></i> Screenshots coming soon.</p>
+        }
+      </section>
+
+      <nav class="pager" aria-label="More projects">
+        @if (neighbours().prev; as prev) {
+          <a class="pager-link" [routerLink]="['/projects', prev.id]">
+            <span class="pager-label"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
+            <span class="pager-title">{{ prev.title }}</span>
+          </a>
+        }
+        @if (neighbours().next; as next) {
+          <a class="pager-link next" [routerLink]="['/projects', next.id]">
+            <span class="pager-label">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            <span class="pager-title">{{ next.title }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+
+    <dialog #lightbox class="lightbox" closedby="any" aria-labelledby="lightbox-title"
+            (keydown)="onKeydown($event)" (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)">
+      <div class="lb-bar">
+        <h1 id="lightbox-title" class="lb-title">{{ p.title }}
+          <span class="mono lb-counter">{{ index() + 1 }} / {{ p.screenshots.length }}</span>
+        </h1>
+        <button type="button" class="lb-btn" (click)="close()" aria-label="Close gallery" autofocus>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
       </div>
+      <div class="lb-stage">
+        @if (p.screenshots.length) {
+          <img class="lb-img" [src]="p.screenshots[index()]"
+               [alt]="p.title + ' — screenshot ' + (index() + 1)" />
+        }
+        @if (p.screenshots.length > 1) {
+          <button type="button" class="lb-btn lb-nav prev" (click)="step(-1)" aria-label="Previous screenshot">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="lb-btn lb-nav next" (click)="step(1)" aria-label="Next screenshot">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        }
+      </div>
+    </dialog>
+  </article>
+} @else {
+  <section class="detail not-found">
+    <div class="container">
+      <a routerLink="/" fragment="projects" class="back-link">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects
+      </a>
+      <h1>Project not found</h1>
+      <p>The project you're looking for doesn't exist or has moved.</p>
     </div>
   </section>
-</ng-template>
+}

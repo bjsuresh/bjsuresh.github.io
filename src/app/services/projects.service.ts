@@ -10,22 +10,25 @@ export interface Project {
   tags: string[];
   statIcon: string;
   statLabel: string;
+  /** Card / header image (16:10 WebP in public/images/projects) */
+  cover: string;
   screenshots: string[];
 }
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
   readonly projects: Project[] = [
-        {
+    {
       id: 'sama-mobile-app-v2',
       number: '01',
       icon: 'fa-mobile-alt',
       category: 'Mobile App',
       title: 'SAMA Mobile App V2',
-      description: 'Feature-rich mobile application with intuitive user interface, offline capabilities, push notifications, and seamless integration with enterprise backend systems for enhanced productivity.',
+      description: 'Second-generation SAMA mobile app rebuilt on Capacitor with a modern UI: live monitoring with real-time charts, gauges and heatmaps, a page and widget builder, offline support and push notifications, all integrated with enterprise .NET REST APIs.',
       tags: ['Ionic', 'Angular', 'Capacitor', '.NET & REST API'],
       statIcon: 'fa-rocket',
       statLabel: 'Live',
+      cover: 'images/projects/sama-mobile-app-v2.webp',
       screenshots: [
         '/assets/Mobile Apk2/Screenshot 2026-07-01 145344.png',
         '/assets/Mobile Apk2/Screenshot 2026-07-01 145356.png',
@@ -47,6 +50,7 @@ export class ProjectsService {
       tags: ['Ionic', 'Angular', 'Capacitor', '.NET & REST API'],
       statIcon: 'fa-star',
       statLabel: 'Featured',
+      cover: 'images/projects/e-logbook.webp',
       screenshots: [
         '/assets/elogbook apk/Screenshot 2026-07-01 182111.png',
         '/assets/elogbook apk/Screenshot 2026-07-01 182122.png',
@@ -67,6 +71,7 @@ export class ProjectsService {
       tags: ['Angular', 'TypeScript', 'D3.js', 'REST API'],
       statIcon: 'fa-chart-line',
       statLabel: 'Analytics',
+      cover: 'images/projects/ae-web-client.webp',
       screenshots: [
         '/assets/AE Webclient/login.png',
         '/assets/AE Webclient/realtime_alrms&events.png',
@@ -95,6 +100,7 @@ export class ProjectsService {
       tags: ['Angular', 'TypeScript', 'SCSS', 'Responsive'],
       statIcon: 'fa-desktop',
       statLabel: 'Web',
+      cover: 'images/projects/sama-website.webp',
       screenshots: [
         '/assets/Website/Screenshot 2026-07-01 123708.png',
         '/assets/Website/Screenshot 2026-07-01 123755.png',
@@ -108,10 +114,11 @@ export class ProjectsService {
       icon: 'fa-mobile-alt',
       category: 'Mobile App',
       title: 'SAMA Mobile App',
-      description: 'Feature-rich mobile application with intuitive user interface, offline capabilities, push notifications, and seamless integration with enterprise backend systems for enhanced productivity.',
+      description: 'First-generation SAMA mobile app for plant operators, built with Ionic and Cordova: real-time data views, trend and historical charts, custom view pages, reports and user administration on the go.',
       tags: ['Ionic', 'Angular', 'Cordova', 'TypeScript'],
       statIcon: 'fa-rocket',
       statLabel: 'Live',
+      cover: 'images/projects/sama-mobile-app.webp',
       screenshots: [
         '/assets/Mobile Apk/Screenshot 2026-07-01 234203.png',
         '/assets/Mobile Apk/Screenshot 2026-07-01 234251.png',
@@ -128,6 +135,7 @@ export class ProjectsService {
       tags: ['Ionic', 'Angular', 'Capacitor', 'AI Chatbot'],
       statIcon: 'fa-comments',
       statLabel: 'AI Assistant',
+      cover: 'images/projects/logbook-assistant.webp',
       screenshots: [
         '/assets/logbook-assistant/Screenshot 2026-07-01 233447.png'
       ]
@@ -142,6 +150,7 @@ export class ProjectsService {
       tags: ['React', 'Python', 'REST API', 'Charts'],
       statIcon: 'fa-database',
       statLabel: 'Analytics',
+      cover: 'images/projects/web-reports.webp',
       screenshots: [
         '/assets/Web Reports/login.png',
         '/assets/Web Reports/web reports dashboard.png',
@@ -173,6 +182,7 @@ export class ProjectsService {
       tags: ['Ionic', 'Angular', 'TypeScript', 'REST API'],
       statIcon: 'fa-briefcase',
       statLabel: 'Enterprise',
+      cover: 'images/projects/change-management.webp',
       screenshots: [
         '/assets/Change Management/Changemanager.png',
         '/assets/Change Management/menu.png',
@@ -211,6 +221,7 @@ export class ProjectsService {
       tags: ['JavaScript', 'HTML5', 'CSS3', 'REST API'],
       statIcon: 'fa-code',
       statLabel: 'Vanilla JS',
+      cover: 'images/projects/web-client.webp',
       screenshots: [
         '/assets/logbook/Screenshot 2026-07-01 124128.png',
         '/assets/logbook/Screenshot 2026-07-01 124219.png',

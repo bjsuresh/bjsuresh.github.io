@@ -1,27 +1,81 @@
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <h3>Hello, I'm</h3>
-        <h1>Suresh Jayaraman</h1>
-        <h2><span class="typing-text">{{ typed() }}</span></h2>
-        <p class="hero-tagline">Passionate about creating innovative web and mobile applications with modern technologies. Specialized in Angular, Ionic, and Vue.js frameworks.</p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary" (click)="smoothScroll($event, '#contact')">
-            <i class="fas fa-envelope"></i> Get In Touch
-          </a>
-          <a href="#projects" class="btn btn-secondary" (click)="smoothScroll($event, '#projects')">
-            <i class="fas fa-briefcase"></i> View Projects
-          </a>
-        </div>
+<section id="home" class="hero" tabindex="-1" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ profile.availability }}
+      </p>
+
+      <p class="hello mono">Hello, I'm</p>
+      <h1 id="hero-title">{{ profile.name }}</h1>
+      <p class="hero-role">
+        <span class="accent">{{ profile.role }}</span>
+      </p>
+      <p class="hero-stack mono">
+        @for (tech of profile.headlineStack; track tech; let last = $last) {
+          <span>{{ tech }}</span>@if (!last) {<span class="sep" aria-hidden="true">/</span>}
+        }
+      </p>
+
+      <p class="hero-lead">{{ profile.intro }}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects" (click)="scroll.goTo('projects', $event)">
+          View my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="btn btn-ghost" href="#contact" (click)="scroll.goTo('contact', $event)">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Get in touch
+        </a>
       </div>
-      <div class="hero-image">
-        <div class="hero-image-wrapper">
-          <div class="hero-image-inner">
-            <i class="fas fa-code"></i>
-          </div>
-        </div>
+
+      <ul class="hero-social" aria-label="Find me online">
+        @for (link of socials; track link.label) {
+          <li>
+            <a class="icon-btn" [href]="link.href" [attr.aria-label]="link.label"
+               [attr.target]="link.href.startsWith('http') ? '_blank' : null"
+               [attr.rel]="link.href.startsWith('http') ? 'noopener noreferrer' : null">
+              <i [class]="link.icon" aria-hidden="true"></i>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-frame">
+        <img
+          [src]="profile.photo"
+          width="800"
+          height="1000"
+          fetchpriority="high"
+          alt="Portrait of {{ profile.name }}" />
+      </div>
+
+      <div class="float-card fc-stack" aria-hidden="true">
+        <span class="fc-icon"><i class="fa-solid fa-code"></i></span>
+        <span>
+          <strong>Full Stack</strong>
+          <small>Web · Mobile · AI</small>
+        </span>
+      </div>
+
+      <div class="float-card fc-exp" aria-hidden="true">
+        <strong class="fc-num">{{ profile.yearsExperience }}</strong>
+        <small>years shipping<br />production apps</small>
       </div>
     </div>
+  </div>
+
+  <div class="container">
+    <dl class="hero-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
   </div>
 </section>

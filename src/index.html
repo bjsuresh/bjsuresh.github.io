@@ -2,13 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Suresh Jayaraman - Full Stack Developer</title>
+  <title>Suresh Jayaraman — Full Stack Developer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="keywords" content="Suresh Jayaraman Portfolio, Full Stack Developer, Web Developer, Mobile App Developer">
-  <meta name="description" content="Portfolio of Suresh Jayaraman - Experienced Full Stack Developer specializing in Angular, Ionic, and modern web technologies">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="dark">
+  <script>
+    // Apply a stored light-theme override before first paint (prevents a flash of the dark theme).
+    try {
+      if (localStorage.getItem('color-scheme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.querySelector('meta[name="color-scheme"]').content = 'light';
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="description" content="Suresh Jayaraman — Full Stack Developer with 5+ years of experience building web, mobile and AI-powered applications with Angular, React, Ionic, Node.js and Python.">
+  <meta name="keywords" content="Suresh Jayaraman, Full Stack Developer, Angular Developer, React, Node.js, Express, Python, FastAPI, Ionic, Capacitor, AI chatbot, LLM integration, Docker, Tamil Nadu, India">
+  <meta name="author" content="Suresh Jayaraman">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bjsuresh.github.io/">
+  <meta property="og:title" content="Suresh Jayaraman — Full Stack Developer">
+  <meta property="og:description" content="Full Stack Developer building web, mobile and AI-powered applications with Angular, React, Ionic, Node.js and Python.">
+  <meta property="og:image" content="https://bjsuresh.github.io/logo/icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- SJ logo / favicons (source: public/logo/sj-logo.svg) -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="logo/sj-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+  <link rel="manifest" href="logo/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>

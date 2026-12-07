@@ -1,54 +1,58 @@
-<section id="contact">
+<section id="contact" class="section section--alt" tabindex="-1" aria-labelledby="contact-title">
   <div class="container">
-    <div class="section-title">
-      <h2>Get In Touch</h2>
-      <p>Let's work together on your next project</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div class="contact-details">
-            <h4>Location</h4>
-            <p>114A, Bangala St-4, Rajagoundampalayam<br>Tiruchengode, Namakkal - 637209<br>Tamil Nadu, India</p>
-          </div>
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" class="section-title">Let's build something great together</h2>
+        <p class="section-lead">
+          I'm currently open to full-time roles and freelance projects. Whether you have a product idea,
+          a team to join or just a question — my inbox is open, and I usually reply within 24 hours.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" [href]="'mailto:' + profile.email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me
+          </a>
+          <button type="button" class="btn btn-ghost" (click)="copyEmail()">
+            <i class="fa-solid" [class.fa-copy]="!copied()" [class.fa-check]="copied()" aria-hidden="true"></i>
+            {{ copied() ? 'Copied!' : 'Copy email' }}
+          </button>
+          <span class="sr-only" aria-live="polite">{{ copied() ? 'Email address copied to clipboard' : '' }}</span>
         </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-phone"></i></div>
-          <div class="contact-details">
-            <h4>Phone</h4>
-            <p>+91 75300 30605</p>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-          <div class="contact-details">
-            <h4>Email</h4>
-            <p>sureshjayaraman1999&#64;gmail.com</p>
-          </div>
-        </div>
-        <!-- <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-share-alt"></i></div>
-          <div class="contact-details">
-            <h4>Follow Me</h4>
-            <div class="social-links">
-              <a *ngFor="let link of socialLinks" [href]="link.href" class="social-link">
-                <i class="fab" [ngClass]="link.icon"></i>
+
+        <ul class="tag-list open-to" aria-label="Open to">
+          @for (item of profile.openTo; track item) {
+            <li class="chip"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <ul class="contact-list">
+        @for (item of channels; track item.label) {
+          <li>
+            @if (item.href) {
+              <a class="channel" [href]="item.href"
+                 [attr.target]="item.external ? '_blank' : null"
+                 [attr.rel]="item.external ? 'noopener noreferrer' : null">
+                <span class="channel-icon"><i [class]="item.icon" aria-hidden="true"></i></span>
+                <span class="channel-text">
+                  <span class="channel-label">{{ item.label }}</span>
+                  <span class="channel-value">{{ item.value }}</span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square channel-go" aria-hidden="true"></i>
               </a>
-            </div>
-          </div>
-        </div> -->
-      </div>
-      <div class="message-panel">
-        <h3 class="message-heading">Send Me a Message</h3>
-        <p class="message-intro">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
-        <div class="message-cards">
-          <div class="timeline-card" *ngFor="let card of messageCards">
-            <h5><i class="fas" [ngClass]="card.icon"></i> {{ card.title }}</h5>
-            <p>{{ card.description }}</p>
-          </div>
-        </div>
-      </div>
+            } @else {
+              <div class="channel">
+                <span class="channel-icon"><i [class]="item.icon" aria-hidden="true"></i></span>
+                <span class="channel-text">
+                  <span class="channel-label">{{ item.label }}</span>
+                  <span class="channel-value">{{ item.value }}</span>
+                </span>
+              </div>
+            }
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </section>

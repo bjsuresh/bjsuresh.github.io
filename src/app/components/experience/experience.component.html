@@ -1,0 +1,67 @@
+<section id="experience" class="section section--alt" tabindex="-1" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title" class="section-title">Where I've worked</h2>
+      <p class="section-lead">{{ years }} years building production software for product companies and their clients.</p>
+    </header>
+
+    <div class="exp-layout">
+      <ol class="timeline">
+        @for (job of jobs; track job.company) {
+          <li class="tl-item reveal">
+            <span class="tl-dot" [class.current]="job.current" aria-hidden="true"></span>
+            <article class="tl-card card">
+              <header class="tl-head">
+                <div>
+                  <h3>{{ job.role }}</h3>
+                  <p class="tl-company">{{ job.company }}</p>
+                </div>
+                <span class="tl-period mono">
+                  @if (job.current) {<span class="sr-only">Current role, </span>}{{ job.period }}
+                </span>
+              </header>
+              <p class="tl-summary">{{ job.summary }}</p>
+              @if (job.highlights.length) {
+                <ul class="tl-highlights">
+                  @for (point of job.highlights; track point) {
+                    <li>{{ point }}</li>
+                  }
+                </ul>
+              }
+              <ul class="tag-list" aria-label="Technologies used">
+                @for (tech of job.stack; track tech) {
+                  <li class="chip chip--sm">{{ tech }}</li>
+                }
+              </ul>
+            </article>
+          </li>
+        }
+      </ol>
+
+      <aside class="exp-side">
+        <div class="side-card card reveal">
+          <h3><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h3>
+          <ul class="edu-list">
+            @for (item of education; track item.degree) {
+              <li>
+                <p class="edu-degree">{{ item.degree }}</p>
+                <p class="edu-school">{{ item.institution }}</p>
+                <p class="edu-period mono">{{ item.period }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="side-card card reveal">
+          <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> How I work</h3>
+          <ul class="check-list">
+            @for (item of principles; track item) {
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

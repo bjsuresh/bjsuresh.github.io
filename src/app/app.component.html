@@ -1,4 +1,7 @@
-<app-navbar></app-navbar>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
-<app-back-to-top></app-back-to-top>
+<a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to content</a>
+<app-navbar />
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+<app-footer />
+<app-back-to-top />

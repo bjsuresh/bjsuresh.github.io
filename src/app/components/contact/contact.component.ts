@@ -1,26 +1,36 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { PROFILE, SOCIAL_LINKS } from '../../data/portfolio.data';
 
-interface InfoCard { icon: string; title: string; description: string; }
+interface Channel { icon: string; label: string; value: string; href?: string; external?: boolean; }
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
-  readonly socialLinks = [
-    { icon: 'fa-linkedin-in', href: '#' },
-    { icon: 'fa-github',      href: '#' },
-    { icon: 'fa-twitter',     href: '#' },
-    { icon: 'fa-instagram',   href: '#' }
+  readonly profile = PROFILE;
+  readonly copied = signal(false);
+  private resetTimer?: ReturnType<typeof setTimeout>;
+
+  readonly channels: Channel[] = [
+    { icon: 'fa-solid fa-envelope', label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { icon: 'fa-solid fa-phone', label: 'Phone', value: PROFILE.phone, href: PROFILE.phoneHref },
+    ...SOCIAL_LINKS.filter(s => s.href.startsWith('http')).map(s => ({
+      icon: s.icon, label: s.label, value: s.handle, href: s.href, external: true
+    })),
+    { icon: 'fa-solid fa-location-dot', label: 'Location', value: PROFILE.location }
   ];
 
-  readonly messageCards: InfoCard[] = [
-    { icon: 'fa-clock',       title: 'Availability',  description: 'Available for freelance projects and full-time opportunities' },
-    { icon: 'fa-code-branch', title: 'Collaboration', description: 'Open to remote work and on-site projects' },
-    { icon: 'fa-comments',    title: 'Response Time', description: 'I typically respond within 24 hours' }
-  ];
+  async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      this.copied.set(true);
+      clearTimeout(this.resetTimer);
+      this.resetTimer = setTimeout(() => this.copied.set(false), 2000);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  }
 }

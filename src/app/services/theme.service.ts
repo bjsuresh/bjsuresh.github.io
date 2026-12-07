@@ -1,44 +1,72 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 
-export interface ThemeOption {
-  id: string;
-  name: string;
-  gradient: string;
-}
+export type ColorScheme = 'dark' | 'light';
 
+/**
+ * Dark is the site's default look. Choosing light stores an override in localStorage;
+ * switching back to dark removes it. The inline script in index.html applies the stored
+ * value before Angular boots, so there is no flash of the wrong theme.
+ */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  readonly themes: ThemeOption[] = [
-    { id: 'light',     name: 'Light',         gradient: 'linear-gradient(135deg, #6366f1, #8b5cf6)' },
-    { id: 'dark',      name: 'Dark',          gradient: 'linear-gradient(135deg, #818cf8, #a78bfa)' },
-    { id: 'ocean',     name: 'Ocean Blue',    gradient: 'linear-gradient(135deg, #0ea5e9, #06b6d4)' },
-    { id: 'forest',    name: 'Forest Green',  gradient: 'linear-gradient(135deg, #22c55e, #10b981)' },
-    { id: 'sunset',    name: 'Sunset Orange', gradient: 'linear-gradient(135deg, #f97316, #fb923c)' },
-    { id: 'violet',    name: 'Violet',        gradient: 'linear-gradient(135deg, #a855f7, #c084fc)' },
-    { id: 'rose',      name: 'Rose Pink',     gradient: 'linear-gradient(135deg, #ec4899, #f472b6)' },
-    { id: 'cyberpunk', name: 'Cyberpunk',     gradient: 'linear-gradient(135deg, #ff00ff, #00ffff)' }
-  ];
+  private readonly storageKey = 'color-scheme';
+  private readonly defaultScheme: ColorScheme = 'dark';
+  private readonly themeColors: Record<ColorScheme, string> = { dark: '#0b0f17', light: '#f7f8fa' };
 
-  private readonly STORAGE_KEY = 'theme';
-  readonly current = signal<string>('light');
+  readonly scheme = signal<ColorScheme>(this.readStored());
+  readonly isDark = computed(() => this.scheme() === 'dark');
 
   constructor() {
-    const saved = (typeof localStorage !== 'undefined' && localStorage.getItem(this.STORAGE_KEY)) || 'light';
-    this.setTheme(saved);
+    this.apply(this.scheme());
+
+    // Keep several open tabs in sync.
+    if (typeof window !== 'undefined') {
+      window.addEventListener('storage', event => {
+        if (event.key === this.storageKey) {
+          const next: ColorScheme = event.newValue === 'light' ? 'light' : 'dark';
+          this.scheme.set(next);
+          this.apply(next);
+        }
+      });
+    }
   }
 
-  setTheme(id: string): void {
-    const valid = this.themes.find(t => t.id === id) ? id : 'light';
-    this.current.set(valid);
-    if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', valid);
-    }
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(this.STORAGE_KEY, valid);
+  toggle(): void {
+    const next: ColorScheme = this.isDark() ? 'light' : 'dark';
+    this.scheme.set(next);
+    this.apply(next);
+    this.persist(next);
+  }
+
+  private readStored(): ColorScheme {
+    try {
+      return localStorage.getItem(this.storageKey) === 'light' ? 'light' : this.defaultScheme;
+    } catch {
+      return this.defaultScheme;
     }
   }
 
-  get currentName(): string {
-    return this.themes.find(t => t.id === this.current())?.name ?? 'Light';
+  private persist(scheme: ColorScheme): void {
+    try {
+      if (scheme === this.defaultScheme) {
+        localStorage.removeItem(this.storageKey);
+      } else {
+        localStorage.setItem(this.storageKey, scheme);
+      }
+    } catch {
+      // Storage may be blocked; the theme still applies for this visit.
+    }
+  }
+
+  private apply(scheme: ColorScheme): void {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (scheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', scheme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', this.themeColors[scheme]);
   }
 }

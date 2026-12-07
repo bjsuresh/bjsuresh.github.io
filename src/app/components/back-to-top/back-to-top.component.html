@@ -1,3 +1,4 @@
-<a href="#home" class="back-to-top" [class.visible]="visible()" (click)="scrollToTop($event)">
-  <i class="fas fa-arrow-up"></i>
-</a>
+<button type="button" class="back-to-top" [class.visible]="visible()" (click)="scrollToTop()"
+        aria-label="Back to top" [attr.tabindex]="visible() ? null : -1">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>

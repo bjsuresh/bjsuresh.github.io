@@ -1,10 +1,8 @@
 import { Component, HostListener, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-back-to-top',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './back-to-top.component.html',
   styleUrl: './back-to-top.component.scss'
 })
@@ -13,11 +11,12 @@ export class BackToTopComponent {
 
   @HostListener('window:scroll')
   onScroll(): void {
-    this.visible.set(window.scrollY > 300);
+    this.visible.set(window.scrollY > 600);
   }
 
-  scrollToTop(event: Event): void {
-    event.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollToTop(): void {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    document.getElementById('main')?.focus({ preventScroll: true });
   }
 }
