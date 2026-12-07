@@ -56,7 +56,8 @@ export const PROFILE = {
   email: 'sureshjayaraman1999@gmail.com',
   phone: '+91 75300 30605',
   phoneHref: 'tel:+917530030605',
-  photo: 'images/profile.webp',
+  // Illustrated (AI anime) portrait; the real photo is images/profile.webp
+  photo: 'images/profile-anime.webp',
   availability: 'Open to full-time & freelance roles',
   openTo: ['Full-time', 'Freelance', 'Remote', 'On-site']
 };
