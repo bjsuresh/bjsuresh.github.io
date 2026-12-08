@@ -32,6 +32,13 @@
               <li class="chip chip--accent">{{ tag }}</li>
             }
           </ul>
+
+          @if (p.liveUrl) {
+            <a class="btn btn-primary live-link" [href]="p.liveUrl" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          }
         </div>
 
         <button type="button" class="detail-cover" (click)="open(0)"

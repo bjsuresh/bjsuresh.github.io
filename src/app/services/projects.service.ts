@@ -13,14 +13,59 @@ export interface Project {
   /** Card / header image (16:10 WebP in public/images/projects) */
   cover: string;
   screenshots: string[];
+  /** Public demo, shown as a "Live demo" button on the detail page */
+  liveUrl?: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
   readonly projects: Project[] = [
+        {
+      id: 'web-client',
+      number: '01',
+      icon: 'fa-laptop-code',
+      category: 'Web Application',
+      title: 'E-Logbook Application',
+      description: 'Dynamic E-Logbook web application built with vanilla JavaScript for optimal performance. Features include responsive design, real-time updates, interactive UI components, and efficient data handling.',
+      tags: ['JavaScript', 'HTML5', 'CSS3', 'REST API'],
+      statIcon: 'fa-code',
+      statLabel: 'Vanilla JS',
+      cover: 'images/projects/web-client.webp',
+      screenshots: [
+        '/assets/logbook/Screenshot 2026-07-01 124128.png',
+        '/assets/logbook/Screenshot 2026-07-01 124219.png',
+        '/assets/logbook/Screenshot 2026-07-01 182659.png',
+        '/assets/logbook/Screenshot 2026-07-01 182715.png',
+        '/assets/logbook/Screenshot 2026-07-01 182736.png',
+        '/assets/logbook/Screenshot 2026-07-01 182819.png',
+        '/assets/logbook/Screenshot 2026-07-01 182835.png',
+        '/assets/logbook/Screenshot 2026-07-01 182849.png',
+        '/assets/logbook/Screenshot 2026-07-01 182908.png',
+        '/assets/logbook/Screenshot 2026-07-01 182917.png',
+        '/assets/logbook/Screenshot 2026-07-01 182947.png'
+      ]
+    },
+
+    {
+      id: 'sama-mobile-app',
+      number: '02',
+      icon: 'fa-mobile-alt',
+      category: 'Mobile App',
+      title: 'SAMA Mobile App',
+      description: 'First-generation SAMA mobile app for plant operators, built with Ionic and Cordova: real-time data views, trend and historical charts, custom view pages, reports and user administration on the go.',
+      tags: ['Ionic', 'Angular', 'Cordova', 'TypeScript'],
+      statIcon: 'fa-rocket',
+      statLabel: 'Live',
+      cover: 'images/projects/sama-mobile-app.webp',
+      screenshots: [
+        '/assets/Mobile Apk/Screenshot 2026-07-01 234203.png',
+        '/assets/Mobile Apk/Screenshot 2026-07-01 234251.png',
+        '/assets/Mobile Apk/Screenshot 2026-07-01 234319.png'
+      ]
+    },
     {
       id: 'sama-mobile-app-v2',
-      number: '01',
+      number: '03',
       icon: 'fa-mobile-alt',
       category: 'Mobile App',
       title: 'SAMA Mobile App V2',
@@ -42,7 +87,7 @@ export class ProjectsService {
     },
     {
       id: 'e-logbook',
-      number: '02',
+      number: '04',
       icon: 'fa-book',
       category: 'Mobile App',
       title: 'E-Logbook Mobile App',
@@ -63,7 +108,7 @@ export class ProjectsService {
     },
     {
       id: 'ae-web-client',
-      number: '03',
+      number: '05',
       icon: 'fa-chart-line',
       category: 'Web Application',
       title: 'AE Web Client',
@@ -92,7 +137,7 @@ export class ProjectsService {
     },
     {
       id: 'sama-website',
-      number: '04',
+      number: '06',
       icon: 'fa-globe',
       category: 'Website',
       title: 'SAMA Website',
@@ -109,25 +154,8 @@ export class ProjectsService {
       ]
     },
     {
-      id: 'sama-mobile-app',
-      number: '05',
-      icon: 'fa-mobile-alt',
-      category: 'Mobile App',
-      title: 'SAMA Mobile App',
-      description: 'First-generation SAMA mobile app for plant operators, built with Ionic and Cordova: real-time data views, trend and historical charts, custom view pages, reports and user administration on the go.',
-      tags: ['Ionic', 'Angular', 'Cordova', 'TypeScript'],
-      statIcon: 'fa-rocket',
-      statLabel: 'Live',
-      cover: 'images/projects/sama-mobile-app.webp',
-      screenshots: [
-        '/assets/Mobile Apk/Screenshot 2026-07-01 234203.png',
-        '/assets/Mobile Apk/Screenshot 2026-07-01 234251.png',
-        '/assets/Mobile Apk/Screenshot 2026-07-01 234319.png'
-      ]
-    },
-    {
       id: 'logbook-assistant',
-      number: '06',
+      number: '07',
       icon: 'fa-robot',
       category: 'Mobile App',
       title: 'Logbook Assistant Chatbot',
@@ -142,7 +170,7 @@ export class ProjectsService {
     },
     {
       id: 'web-reports',
-      number: '07',
+      number: '08',
       icon: 'fa-chart-bar',
       category: 'Web Application',
       title: 'Web Reports',
@@ -174,7 +202,7 @@ export class ProjectsService {
     },
     {
       id: 'change-management',
-      number: '08',
+      number: '09',
       icon: 'fa-tasks',
       category: 'Web Application',
       title: 'Change Management',
@@ -211,29 +239,35 @@ export class ProjectsService {
         '/assets/Change Management/Screenshot (16).png'
       ]
     },
+
     {
-      id: 'web-client',
-      number: '09',
-      icon: 'fa-laptop-code',
+      id: 'boretrack',
+      number: '10',
+      icon: 'fa-droplet',
       category: 'Web Application',
-      title: 'E-Logbook Application',
-      description: 'Dynamic E-Logbook web application built with vanilla JavaScript for optimal performance. Features include responsive design, real-time updates, interactive UI components, and efficient data handling.',
-      tags: ['JavaScript', 'HTML5', 'CSS3', 'REST API'],
-      statIcon: 'fa-code',
-      statLabel: 'Vanilla JS',
-      cover: 'images/projects/web-client.webp',
+      title: 'BoreTrack',
+      description: 'Borewell business software for drilling contractors: a jobs pipeline from inquiry to payment with drilling logs, GPS site check-in, a crew schedule and site map, GST quotations and tax invoices with UPI pay QR, AMC contracts, rig bills with step rates, fuel, accounts, stock, payroll and reports. Runs in the browser, installs on Android and works offline.',
+      tags: ['Angular', 'Ionic', 'Capacitor', 'PWA'],
+      statIcon: 'fa-rocket',
+      statLabel: 'Live demo',
+      cover: 'images/projects/boretrack.webp',
+      liveUrl: 'https://bjsuresh.github.io/borewell-app/',
       screenshots: [
-        '/assets/logbook/Screenshot 2026-07-01 124128.png',
-        '/assets/logbook/Screenshot 2026-07-01 124219.png',
-        '/assets/logbook/Screenshot 2026-07-01 182659.png',
-        '/assets/logbook/Screenshot 2026-07-01 182715.png',
-        '/assets/logbook/Screenshot 2026-07-01 182736.png',
-        '/assets/logbook/Screenshot 2026-07-01 182819.png',
-        '/assets/logbook/Screenshot 2026-07-01 182835.png',
-        '/assets/logbook/Screenshot 2026-07-01 182849.png',
-        '/assets/logbook/Screenshot 2026-07-01 182908.png',
-        '/assets/logbook/Screenshot 2026-07-01 182917.png',
-        '/assets/logbook/Screenshot 2026-07-01 182947.png'
+        '/assets/BoreTrack/01-dashboard.webp',
+        '/assets/BoreTrack/02-jobs-board.webp',
+        '/assets/BoreTrack/03-job-file.webp',
+        '/assets/BoreTrack/04-job-drilling-log.webp',
+        '/assets/BoreTrack/05-schedule.webp',
+        '/assets/BoreTrack/06-site-map.webp',
+        '/assets/BoreTrack/07-drilling-log.webp',
+        '/assets/BoreTrack/08-gst-billing.webp',
+        '/assets/BoreTrack/09-tax-invoice.webp',
+        '/assets/BoreTrack/10-amc-contracts.webp',
+        '/assets/BoreTrack/11-amc-contract.webp',
+        '/assets/BoreTrack/12-bills.webp',
+        '/assets/BoreTrack/13-accounts.webp',
+        '/assets/BoreTrack/14-report-gst.webp',
+        '/assets/BoreTrack/15-reports.webp'
       ]
     }
   ];
